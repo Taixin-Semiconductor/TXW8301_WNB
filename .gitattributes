@@ -1,0 +1,2 @@
+# Keep repository text portable across Windows and Linux tooling.
+* text=auto eol=lf
