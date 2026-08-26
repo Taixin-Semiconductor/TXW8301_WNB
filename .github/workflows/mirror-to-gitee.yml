@@ -1,0 +1,82 @@
+name: Mirror GitHub to Gitee
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitee-mirror-${{ github.repository_id }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Force-sync branches and tags
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GITEE_REPOSITORY: git@gitee.com:zhuhai-taixin-semiconductor_1_0/TXW8301_WNB.git
+
+    steps:
+      - name: Configure strict Gitee SSH access
+        shell: bash
+        env:
+          GITEE_SSH_PRIVATE_KEY: ${{ secrets.GITEE_SSH_PRIVATE_KEY }}
+          GITEE_KNOWN_HOSTS: ${{ secrets.GITEE_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          test -n "${GITEE_SSH_PRIVATE_KEY}"
+          test -n "${GITEE_KNOWN_HOSTS}"
+          install -d -m 700 "${HOME}/.ssh"
+          printf '%s\n' "${GITEE_SSH_PRIVATE_KEY}" | tr -d '\r' > "${HOME}/.ssh/gitee_mirror"
+          printf '%s\n' "${GITEE_KNOWN_HOSTS}" | tr -d '\r' > "${HOME}/.ssh/gitee_known_hosts"
+          chmod 600 "${HOME}/.ssh/gitee_mirror" "${HOME}/.ssh/gitee_known_hosts"
+
+          test -s "${HOME}/.ssh/gitee_mirror"
+          test -s "${HOME}/.ssh/gitee_known_hosts"
+
+      - name: Force-sync GitHub branches and tags
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          mirror_dir="${RUNNER_TEMP}/github-mirror.git"
+          auth_header="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
+          export GIT_SSH_COMMAND="ssh -i ${HOME}/.ssh/gitee_mirror -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/gitee_known_hosts"
+
+          git init --bare "${mirror_dir}"
+          git -C "${mirror_dir}" \
+            -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_header}" \
+            fetch --force --prune --no-recurse-submodules \
+            "https://github.com/${GITHUB_REPOSITORY}.git" \
+            '+refs/heads/*:refs/heads/*' \
+            '+refs/tags/*:refs/tags/*'
+
+          git -C "${mirror_dir}" push --force --prune "${GITEE_REPOSITORY}" \
+            '+refs/heads/*:refs/heads/*' \
+            '+refs/tags/*:refs/tags/*'
+
+      - name: Verify mirrored ref hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mirror_dir="${RUNNER_TEMP}/github-mirror.git"
+          source_refs="${RUNNER_TEMP}/github-refs.txt"
+          gitee_refs="${RUNNER_TEMP}/gitee-refs.txt"
+          export GIT_SSH_COMMAND="ssh -i ${HOME}/.ssh/gitee_mirror -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/gitee_known_hosts"
+
+          git -C "${mirror_dir}" for-each-ref \
+            --format='%(objectname) %(refname)' refs/heads refs/tags \
+            | sort > "${source_refs}"
+          git ls-remote --heads --tags "${GITEE_REPOSITORY}" \
+            | awk '$2 !~ /\^\{\}$/ { print $1 " " $2 }' \
+            | sort > "${gitee_refs}"
+
+          diff -u "${source_refs}" "${gitee_refs}"
+          echo "Verified: all GitHub branch and tag hashes match Gitee."
