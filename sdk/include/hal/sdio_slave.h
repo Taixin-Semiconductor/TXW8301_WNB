@@ -33,7 +33,7 @@ enum sdio_slave_ioctl_cmd {
     SDIO_SLAVE_IO_CMD_SET_USER_REG0,
     SDIO_SLAVE_IO_CMD_SET_USER_REG1,
     SDIO_SLAVE_IO_CMD_SET_USER_REG2,
-
+    SDIO_SLAVE_IO_CMD_RESET,
 };
 
 typedef void (*sdio_slave_irq_hdl)(uint32 irq, uint32 param1, uint32 param2, uint32 param3);
@@ -60,6 +60,8 @@ int32 sdio_slave_write_scatter(struct sdio_slave *slave, scatter_data *data, uin
 int32 sdio_slave_read(struct sdio_slave *slave, uint8 *buff, uint32 len, int8 sync);
 int32 sdio_slave_ioctl(struct sdio_slave *slave, uint32 cmd, uint32 param);
 int32 sdio_slave_request_irq(struct sdio_slave *slave, sdio_slave_irq_hdl handle, uint32 data);
+
+#define sdio_slave_reset(slave) sdio_slave_ioctl((struct sdio_slave *)slave, SDIO_SLAVE_IO_CMD_RESET, 0)
 
 #ifdef __cplusplus
 }

@@ -119,7 +119,7 @@ struct wifimgr_submod {
 
 struct sk_buff *wifi_mgr_alloc_resp(struct sk_buff *skb, int8 *data, int32 len);
 void wifi_mgr_print2host(void *priv, char *msg);
-int32 wifi_mgr_notify_host(struct wifi_mgr *mgr, uint8 event_id, uint8 *args, int32 len);
+int32 wifi_mgr_notify_host(struct wifi_mgr *mgr, uint32 event_id, uint8 *args, int32 len);
 int32 wifi_mgr_buswrite_cmdresp(struct wifi_mgr *mgr, struct sk_buff *skb, int status);
 int32 wifi_mgr_buswrite_data(struct wifi_mgr *mgr, uint8 *data, uint32 len, uint32 flags);
 int32 wifi_mgr_send_wifimgr_data(uint8 *dest, uint8 stype, uint8 *data, uint32 len);

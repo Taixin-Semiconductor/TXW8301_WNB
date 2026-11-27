@@ -22,3 +22,4 @@ BinScript.exe BinScript.BinScript
 makecode.exe
 #crc.exe crc.ini
 #BinScript.exe BinScript_Bin2Hex.BinScript
+

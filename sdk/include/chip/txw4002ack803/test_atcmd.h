@@ -176,7 +176,7 @@ int32 atcmd_xo_cs_auto_hdl(const char *cmd, char *argv[], uint32 argc);
 int32 atcmd_t_sensor_hdl(const char *cmd, char *argv[], uint32 argc);
 
 /**
-* @: "AT+MAC_ADDR=0X102030405060"
+* @: "AT+MAC_ADDR=10:20:30:40:50:60"
 **/
 int32 atcmd_mac_addr_hdl(const char *cmd, char *argv[], uint32 argc);
 

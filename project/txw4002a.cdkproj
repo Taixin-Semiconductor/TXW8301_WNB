@@ -404,6 +404,9 @@ Board: txw4002a
         <File Name="../sdk/lib/common/common.c">
           <FileOption/>
         </File>
+        <File Name="../sdk/lib/common/errlog.c">
+          <FileOption/>
+        </File>
         <File Name="../sdk/lib/common/string.c">
           <FileOption/>
         </File>
@@ -419,6 +422,7 @@ Board: txw4002a
         <File Name="../sdk/lib/common/dsleepdata.c">
           <FileOption/>
         </File>
+        <File Name="../sdk/lib/common/timezone.c"/>
       </VirtualDirectory>
       <VirtualDirectory Name="bus">
         <VirtualDirectory Name="spi">
@@ -1032,7 +1036,8 @@ Board: txw4002a
         <Garbage>yes</Garbage>
         <Garbage2>yes</Garbage2>
         <LDFile>$(ProjectPath)\utilities\gcc_csky.ld</LDFile>
-        <LibName>m;;core;netutils;common;osal;atcmd;lmac;wifi</LibName>
+        <LibName>m;;core;netutils;common;osal;atcmd;lmac;wifi</LibName>
+
         <LibPath>$(ProjectPath)/../libs</LibPath>
         <OtherFlags>-Wl,-zmax-page-size=1024  -Wl,-Map=project.map</OtherFlags>
         <AutoLDFile>no</AutoLDFile>

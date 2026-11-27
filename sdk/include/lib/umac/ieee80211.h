@@ -325,7 +325,7 @@ extern int32 ieee80211_conf_set_datatag(uint8 ifidx, uint32 hdl, uint32 tag);
 extern int32 ieee80211_conf_get_ant_sel(uint8 ifidx);
 extern int32 ieee80211_conf_get_reason_code(uint8 ifidx);
 extern int32 ieee80211_conf_get_status_code(uint8 ifidx);
-extern int32 ieee80211_conf_get_rtc(uint8 ifidx);
+extern int32 ieee80211_conf_get_rtc(uint8 ifidx, uint8 *rtc);
 extern int32 ieee80211_conf_get_acs_result(uint8 ifidx, uint8 *buff);
 extern int32 ieee80211_conf_set_rtc(uint8 ifidx, uint8 *data);
 extern int32 ieee80211_conf_set_radio_onoff(uint8 ifidx, uint8 en);

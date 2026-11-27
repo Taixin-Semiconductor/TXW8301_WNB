@@ -31,6 +31,7 @@ enum usb_dev_io_cmd {
      * msg[3:2] : pid 
      */
     USB_DEV_IO_CMD_SET_ID,
+    USB_DEV_IO_CMD_RESET,
 };
 
 
@@ -97,6 +98,7 @@ int32 usb_device_ioctl(struct usb_device *p_usb_d, uint32 cmd, uint32 param1, ui
 
 int32 usb_device_request_irq(struct usb_device *p_usb_d, usbdev_irq_hdl handle, uint32 data);
 
+#define usb_device_reset(dev) usb_device_ioctl((struct usb_device *)dev, USB_DEV_IO_CMD_RESET, 0, 0)
 
 #ifdef __cplusplus
 }

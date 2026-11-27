@@ -97,6 +97,8 @@ int32 wificfg_set_pair_autostop(uint8 en);
 
 int32 wificfg_set_super_pwr(uint8 super_pwr);
 
+int32 wificfg_get_super_pwr(void);
+
 int32 wificfg_set_repeater_ssid(uint8 *ssid);
 
 int32 wificfg_set_repeater_psk(uint8 *psk);

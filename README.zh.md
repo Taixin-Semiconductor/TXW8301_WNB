@@ -6,10 +6,10 @@
 
 ## 版本信息
 
-- 版本：`v2.4.1.3-43933`
+- 版本：`v2.4.1.3-47054`
 - SDK 版本：`2.4.1`
 - 工程类型：WNB（`PROJECT_TYPE = 3`）
-- 来源版本：SVN `43933`
+- 来源版本：SVN `47054`
 - 应用版本：`0`
 
 版本信息由 [`sdk/include/svn_version.h`](sdk/include/svn_version.h)、[`sdk/include/version.h`](sdk/include/version.h) 和 [`sdk/include/app_version.h`](sdk/include/app_version.h) 定义。

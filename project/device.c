@@ -279,6 +279,22 @@ int32 syscfg_info_get(struct syscfg_info *pinfo, const char *name)
 #endif
 }
 
+#if ERRLOG_ENABLE
+int32 errlog_flashinfo(struct spi_nor_flash **flash, uint32 *addr, uint32 *size)
+{
+    if (flash0.product_id == 0 || !flash0.sector_size ||
+        flash0.size / flash0.sector_size < 6) {
+        return RET_ERR;
+    }
+
+    /* Four sectors immediately before the two syscfg sectors. */
+    *flash = &flash0;
+    *size = 4 * flash0.sector_size;
+    *addr = flash0.size - 2 * flash0.sector_size - *size;
+    return RET_OK;
+}
+#endif
+
 int32 ota_fwinfo_get(struct ota_fwinfo *pinfo)
 {
     if(flash0.product_id == 0)

@@ -14,6 +14,7 @@
 #include "hal/uart.h"
 #include "lib/common/common.h"
 #include "lib/common/sysevt.h"
+#include "lib/common/timezone.h"
 #include "lib/heap/sysheap.h"
 #include "lib/syscfg/syscfg.h"
 #include "lib/lmac/lmac.h"
@@ -194,8 +195,8 @@ __init static void sys_wifi_init(void)
 #if WIFI_PSALIVE_SUPPORT
     wifi_mgr_enable_psalive();
 #endif
-    sys_wifi_start_acs(lmacops);
     sys_wifi_start();
+    sys_wifi_start_acs(lmacops);
 }
 
 __init static void sys_network_init(void)
@@ -313,10 +314,11 @@ static void sys_dhcpc_check(void)
 static void sys_print_dbgtime(uint32 *buff, uint32 size)
 {
 #if SYS_APP_SNTP
-    struct timeval tv;
-    gettimeofday(&tv, 0);
-    tv.tv_sec  += 8 * 3600; //时区
-    os_printf("system time: %s\r\n", ctime((const time_t *)&tv.tv_sec));
+    time_t local = get_local_time();
+    os_printf("system time: %s\r\n", ctime((const time_t *)&local));
+    struct tm t;
+    localtime_tz(time(NULL), &t);
+    os_printf("local time: %4d-%02d-%02d %02d:%02d:%02d \r\n", t.tm_year, t.tm_mon, t.tm_mday, t.tm_hour, t.tm_min, t.tm_sec);
 #endif
 }
 
@@ -436,6 +438,7 @@ __init int main(void)
     syscfg_check();
     sys_event_init(32);
     sys_event_take(0xffffffff, sys_event_hdl, 0);
+    sys_errlog_init(0, 2048);
     sys_atcmd_init();
     sys_role_key_init();
     sys_wifi_init();

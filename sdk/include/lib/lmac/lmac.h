@@ -604,7 +604,7 @@ enum {
 #define lmac_set_ap_psmode_en(ops, en)                      lmac_ioctl(ops, LMAC_IOCTL_SET_AP_PSMODE_EN, (uint32)(en), 0)
 #define lmac_set_wksrc_detect(ops, io, level)               lmac_ioctl(ops, LMAC_IOCTL_SET_WKSRC_DETECT, (uint32)(io), (uint32)(level))
 #define lmac_set_rtc(ops, rtc)                              lmac_ioctl(ops, LMAC_IOCTL_SET_RTC, (uint32)(rtc), 0)
-#define lmac_get_rtc(ops)                                   lmac_ioctl(ops, LMAC_IOCTL_GET_RTC, 0, 0)
+#define lmac_get_rtc(ops, rtc)                              lmac_ioctl(ops, LMAC_IOCTL_GET_RTC, (uint32)(rtc), 0)
 #define lmac_set_bkn_tmo(ops, val)                          lmac_ioctl(ops, LMAC_IOCTL_SET_BKN_TMO, (val), 0)
 #define lmac_get_bkn_tmo(ops)                               lmac_ioctl(ops, LMAC_IOCTL_GET_BKN_TMO, 0, 0)
 #define lmac_get_sta_snr(ops, aid, snr)                     lmac_ioctl(ops, LMAC_IOCTL_GET_SNR, (aid), (snr))

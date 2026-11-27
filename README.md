@@ -6,10 +6,10 @@ This repository contains the Taixin Semiconductor WNB SDK source and project fil
 
 ## Release information
 
-- Version: `v2.4.1.3-43933`
+- Version: `v2.4.1.3-47054`
 - SDK version: `2.4.1`
 - Project type: WNB (`PROJECT_TYPE = 3`)
-- Source revision: SVN `43933`
+- Source revision: SVN `47054`
 - Application version: `0`
 
 Release history: [English changelog](CHANGELOG.md) | [简体中文更新日志](CHANGELOG.zh.md)

@@ -15,7 +15,7 @@ struct sk_buff {
 
     /* clear below flags when skb free */
     uint16  len;
-    uint16  priority:4, acked: 1, cloned: 1, lmaced: 1, pkt_type: 3, tx: 1, src_in: 1, roaming: 1;
+    uint16  priority:4, acked: 1, cloned: 1, lmaced: 1, pkt_type: 3, tx: 1, src_in: 1, roaming: 1, eapol: 1;
     uint64  lifetime;
     void   *txinfo;
     void   *sta;

@@ -252,6 +252,14 @@ enum hgic_cmd {
     HGIC_CMD_SET_CTRL_RESP_1M       =  201,
     HGIC_CMD_SET_AMPDU_EN           =  202,
     HGIC_CMD_SET_DUP_1M             =  203,
+    HGIC_CMD_GET_SUPER_PWR          =  213,
+};
+
+struct hgic_mcast_txparam {
+    uint8 dupcnt;
+    uint8 tx_bw;
+    uint8 tx_mcs;
+    uint8 clearch;
 };
 
 enum hgic_event {

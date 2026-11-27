@@ -102,7 +102,7 @@ struct fwinfo_hdr {
 }__packed;
 
 uint16 fwinfo_crc16(const uint8 *data, uint32 length);
-uint32 fwinfo_crc32(const uint8 *data, uint32 length);
+uint32 fwinfo_crc32(const uint8 *data, uint32 length, uint32 init_val, uint8 end);
 int32 fwinfo_check_fwinfo_hdr(const uint8 *data);
 uint16 fwinfo_get_fw_aes_en(const uint8 *data, int32 *err_code);
 uint16 fwinfo_get_fw_crc_en(const uint8 *data, int32 *err_code);

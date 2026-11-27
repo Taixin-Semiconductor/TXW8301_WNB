@@ -222,7 +222,7 @@ void hgprintf(const char *fmt, ...)
         flag = os_sprintf(_print_buff_p, "[%llu]", os_jiffies());
     }
     len = vsnprintf(_print_buff_p + flag, (PRINT_BUFF_SIZE - 2 - flag), fmt, ap);
-    if (len < 0 || len > (PRINT_BUFF_SIZE - 2 - flag)) {
+    if (len < 0 || len >= (PRINT_BUFF_SIZE - 2 - flag)) {
         flag = PRINT_BUFF_SIZE - 1;
         _print_buff_p[flag - 1] = '\n';
         _print_buff_p[flag - 2] = '\r';
@@ -237,6 +237,12 @@ void hgprintf(const char *fmt, ...)
             _print_buff_p[flag++] = '\n';
         }
         _print_buff_p[flag] = 0;
+
+        /* The print hook can reenter hgprintf and reuse the format buffer. */
+        if (color) sys_errlog_save(color, 0, level);
+        sys_errlog_save(_print_buff_p, flag, level);
+        if (color) sys_errlog_save((char *)__print_color__[8], 0, level);
+
         if (_print) {
             if (color) _print(_print_priv, color);
             _print(_print_priv, _print_buff_p);

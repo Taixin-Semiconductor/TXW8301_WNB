@@ -4,6 +4,21 @@ English | [简体中文](CHANGELOG.zh.md)
 
 This changelog covers the WNB SDK, which builds wireless bridge firmware and bridge plus serial transparent-transmission firmware.
 
+## 2026-11-24 — SVN revision 47054
+
+1. Fixed a pairing issue introduced in revision 46963.
+
+## 2026-11-17 — SVN revision 46963
+
+1. Added CRC checking to improve OTA reliability.
+2. Improved reconnection stability.
+3. Fixed STA disconnection notifications.
+4. Changed the RTC from 32-bit to 64-bit and improved timekeeping accuracy; the Linux driver must be upgraded alongside the firmware.
+5. Increased the RSSI update frequency.
+6. Added an interface to query `superpwr`; the Linux driver must be upgraded alongside the firmware.
+7. Added a 5 mA AP low-power mode.
+8. Fixed watchdog period configuration.
+
 ## 2026-07-24 — SVN revision 43933
 
 1. Fixed frequency switching support in relay mode.

@@ -28,6 +28,8 @@ struct ota_ctrl {
     uint32 local_off;
     uint32 marker;
     uint16 erase_start, erase_end;
+    uint32 fw_offset;
+    uint32 tot_len;
     uint8  verify_read_buf[OTA_VERIFY_READ_BUF_SIZE];
 };
 

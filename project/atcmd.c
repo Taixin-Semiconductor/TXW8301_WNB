@@ -31,6 +31,9 @@ int32 sys_atcmd_sysdbg(const char *cmd, char *argv[], uint32 argc)
 static const struct hgic_atcmd static_atcmds[] = {
     { "AT+RST", sys_atcmd_reset },
     { "AT+SYSDBG", sys_atcmd_sysdbg },
+#if ERRLOG_ENABLE
+    { "AT+ERRLOG", sys_atcmd_errlog },
+#endif
     { "AT+LOADDEF", sys_atcmd_loaddef },
 
     /*TESTMODE ATCMD*/

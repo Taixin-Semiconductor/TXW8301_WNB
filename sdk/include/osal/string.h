@@ -167,6 +167,12 @@ void hgprintf_out(char *str, int32 len);
 typedef void (*osprint_hook)(void *priv, char *msg);
 void print_redirect(osprint_hook hook, void *priv);
 
+void errlog_flush(void);
+void sys_errlog_save(char *log, int32 len, uint8 level);
+void sys_errlog_flush(uint32 p1, uint32 p2, uint32 p3);
+void sys_errlog_init(int8 level, uint16 buf_size);
+void sys_errlog_dump(void);
+
 int32 hexchr2int(char c);
 int32 hex2char(char *hex);
 int32 hex2bin(char *hex, uint8 *buf, uint32 len);
